@@ -1,0 +1,79 @@
+@import '../styles/variables.scss';
+
+.site-header {
+  position: sticky;
+  top: 0;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-light);
+  z-index: 100;
+  padding: var(--spacing-sm) 0;
+
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 60px;
+  }
+
+  .logo-nav-group {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xxl);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 800;
+    font-size: 1.5rem;
+    letter-spacing: -0.05em;
+
+    .logo-mark {
+      width: 28px;
+      height: 28px;
+      color: var(--primary-color);
+    }
+  }
+
+  .desktop-nav {
+    display: flex;
+    gap: var(--spacing-lg);
+
+    @media (max-width: 900px) {
+      display: none;
+    }
+
+    a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-color);
+      transition: color var(--transition-fast);
+
+      &:hover {
+        color: var(--text-muted);
+      }
+    }
+  }
+
+  .auth-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    .mobile-menu-btn {
+      display: none;
+      
+      @media (max-width: 900px) {
+        display: block;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .btn-secondary, .btn-primary {
+        display: none;
+      }
+    }
+  }
+}
